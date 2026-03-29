@@ -77,8 +77,8 @@ export default function ChatPage() {
   return (
     <div className="flex flex-col h-[calc(100vh-3rem)]">
       <div className="mb-4">
-        <h1 className="text-xl font-semibold text-gray-900">AI Assistant</h1>
-        <p className="text-sm text-gray-500">
+        <h1 className="text-xl font-semibold text-slate-900">AI Assistant</h1>
+        <p className="text-sm text-slate-500">
           Talk to manage your tasks, habits and budget
         </p>
       </div>
@@ -87,7 +87,7 @@ export default function ChatPage() {
       <div className="flex-1 overflow-y-auto space-y-4 pb-4">
         {messages.length === 0 && (
           <div className="text-center py-16">
-            <p className="text-gray-400 text-sm">
+            <p className="text-sm text-slate-400">
               Try saying: "Add buy groceries task for tomorrow"
             </p>
             <div className="mt-4 flex flex-wrap gap-2 justify-center">
@@ -100,7 +100,7 @@ export default function ChatPage() {
                 <button
                   key={s}
                   onClick={() => setInput(s)}
-                  className="text-xs px-3 py-1.5 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 transition"
+                  className="rounded-full border border-slate-200 px-3 py-1.5 text-xs text-slate-600 transition hover:bg-slate-50"
                 >
                   {s}
                 </button>
@@ -118,7 +118,7 @@ export default function ChatPage() {
               className={`max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                 msg.role === 'user'
                   ? 'bg-blue-600 text-white rounded-br-md'
-                  : 'bg-white border border-gray-200 text-gray-800 rounded-bl-md'
+                  : 'rounded-bl-md border border-slate-200 bg-white text-slate-800'
               }`}
             >
               {msg.content}
@@ -128,11 +128,11 @@ export default function ChatPage() {
 
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-white border border-gray-200 px-4 py-3 rounded-2xl rounded-bl-md">
+            <div className="rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-3">
               <div className="flex gap-1">
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400" style={{ animationDelay: '0ms' }} />
+                <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400" style={{ animationDelay: '150ms' }} />
+                <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400" style={{ animationDelay: '300ms' }} />
               </div>
             </div>
           </div>
@@ -141,13 +141,13 @@ export default function ChatPage() {
       </div>
 
       {/* Input */}
-      <form onSubmit={sendMessage} className="flex gap-3 pt-4 border-t border-gray-200">
+      <form onSubmit={sendMessage} className="flex gap-3 border-t border-slate-200 pt-4">
         <input
           value={input}
           onChange={e => setInput(e.target.value)}
           placeholder="Ask me anything or give me a task..."
           disabled={loading}
-          className="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+          className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
         />
         <button
           type="submit"

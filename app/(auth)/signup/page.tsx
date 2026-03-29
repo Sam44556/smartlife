@@ -30,10 +30,10 @@ export default function SignupPage() {
     if (error) {
       setError(error.message)
       setLoading(false)
-    } else {
-      router.push(`/verify-otp?email=${email}`)
-
+      return
     }
+
+    router.push(`/verify-otp?email=${email}`)
   }
 
   async function handleGoogle() {
@@ -44,47 +44,62 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="bg-white p-8 rounded-2xl border border-gray-200 w-full max-w-md">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-1">Create your account</h1>
-        <p className="text-gray-500 text-sm mb-6">
+    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 className="text-2xl font-semibold text-slate-900">Create your account</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Already have an account?{' '}
-          <Link href="/login" className="text-blue-600 hover:underline">Log in</Link>
+          <Link href="/login" className="font-medium text-blue-600 hover:text-blue-700">
+            Log in
+          </Link>
         </p>
 
         <button
           onClick={handleGoogle}
-          className="w-full border border-gray-300 rounded-xl py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition mb-4"
+          className="mt-6 w-full rounded-xl border border-slate-300 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
         >
           Continue with Google
         </button>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div className="flex-1 h-px bg-gray-200" />
-          <span className="text-xs text-gray-400">or sign up with email</span>
-          <div className="flex-1 h-px bg-gray-200" />
+        <div className="my-4 flex items-center gap-3">
+          <div className="h-px flex-1 bg-slate-200" />
+          <span className="text-xs text-slate-400">or sign up with email</span>
+          <div className="h-px flex-1 bg-slate-200" />
         </div>
 
         <form onSubmit={handleEmailSignup} className="space-y-3">
           <input
-            type="text" placeholder="Full name" value={name}
-            onChange={e => setName(e.target.value)} required
-            className="w-full border border-gray-300 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            type="text"
+            placeholder="Full name"
+            value={name}
+            onChange={e => setName(e.target.value)}
+            required
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
           <input
-            type="email" placeholder="Email address" value={email}
-            onChange={e => setEmail(e.target.value)} required
-            className="w-full border border-gray-300 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            type="email"
+            placeholder="Email address"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
           <input
-            type="password" placeholder="Password (min 8 characters)" value={password}
-            onChange={e => setPassword(e.target.value)} required minLength={8}
-            className="w-full border border-gray-300 rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            type="password"
+            placeholder="Password (min 8 characters)"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+            minLength={8}
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+
+          {error && <p className="text-sm text-red-500">{error}</p>}
+
           <button
-            type="submit" disabled={loading}
-            className="w-full bg-blue-600 text-white rounded-xl py-3 text-sm font-medium hover:bg-blue-700 transition disabled:opacity-50"
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-blue-600 py-3 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
           >
             {loading ? 'Creating account...' : 'Create account'}
           </button>

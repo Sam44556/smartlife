@@ -1,7 +1,8 @@
 'use client'
 import { createClient } from '@/lib/supabase/client'
-import { useState }from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import Link from 'next/link'
 
 export default function VerifyOTPPage() {
   const [loading, setLoading] = useState(false)
@@ -17,19 +18,24 @@ export default function VerifyOTPPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="bg-white p-8 rounded-2xl border border-gray-200 w-full max-w-md text-center">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-2">Check your email</h1>
-        <p className="text-gray-500 text-sm mb-6">
-          We've sent a verification link to <span className="font-medium text-gray-700">{email}</span>. Please check your inbox and click the link to complete your registration.
+    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+        <h1 className="text-2xl font-semibold text-slate-900">Check your email</h1>
+        <p className="mt-2 text-sm text-slate-500">
+          We sent a verification link to <span className="font-medium text-slate-700">{email}</span>.
+          Open your inbox and click the link to complete registration.
         </p>
 
-        <p className="text-center text-sm text-gray-500 mt-4">
-          Didn't get the email?{' '}
-          <button onClick={handleResend} className="text-blue-600 hover:underline" disabled={loading}>
+        <p className="mt-5 text-sm text-slate-500">
+          Did not get the email?{' '}
+          <button onClick={handleResend} className="font-medium text-blue-600 hover:text-blue-700" disabled={loading}>
             {loading ? 'Sending...' : 'Resend verification link'}
           </button>
         </p>
+
+        <Link href="/login" className="mt-6 inline-block text-sm font-medium text-blue-600 hover:text-blue-700">
+          Back to login
+        </Link>
       </div>
     </div>
   )

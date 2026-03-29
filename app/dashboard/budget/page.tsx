@@ -7,11 +7,11 @@ import { Plus } from 'lucide-react'
 const CATEGORIES = ['food', 'transport', 'health', 'entertainment', 'other']
 
 const CATEGORY_COLORS: Record<string, string> = {
-  food: 'bg-orange-100 text-orange-700',
-  transport: 'bg-blue-100 text-blue-700',
-  health: 'bg-green-100 text-green-700',
-  entertainment: 'bg-purple-100 text-purple-700',
-  other: 'bg-gray-100 text-gray-600',
+  food: 'bg-blue-100 text-blue-700',
+  transport: 'bg-sky-100 text-sky-700',
+  health: 'bg-indigo-100 text-indigo-700',
+  entertainment: 'bg-slate-100 text-slate-700',
+  other: 'bg-slate-100 text-slate-600',
 }
 
 export default function BudgetPage() {
@@ -69,13 +69,13 @@ export default function BudgetPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-xl font-semibold text-gray-900 mb-1">Budget</h1>
-      <p className="text-sm text-gray-500 mb-6">This month's spending</p>
+      <h1 className="mb-1 text-xl font-semibold text-slate-900">Budget</h1>
+      <p className="mb-6 text-sm text-slate-500">This month's spending</p>
 
       {/* Total card */}
-      <div className="bg-white border border-gray-200 rounded-2xl p-5 mb-6">
-        <p className="text-sm text-gray-500 mb-1">Total spent this month</p>
-        <p className="text-3xl font-semibold text-gray-900">${total.toFixed(2)}</p>
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
+        <p className="mb-1 text-sm text-slate-500">Total spent this month</p>
+        <p className="text-3xl font-semibold text-slate-900">${total.toFixed(2)}</p>
         {byCategory.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-4">
             {byCategory.map(({ cat, total }) => (
@@ -88,9 +88,9 @@ export default function BudgetPage() {
       </div>
 
       {/* Add expense */}
-      <form onSubmit={addExpense} className="bg-white border border-gray-200 rounded-2xl p-5 mb-6">
-        <h2 className="text-sm font-medium text-gray-700 mb-4">Log an expense</h2>
-        <div className="flex gap-3 mb-3">
+      <form onSubmit={addExpense} className="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="mb-4 text-sm font-medium text-slate-700">Log an expense</h2>
+        <div className="mb-3 flex gap-3">
           <input
             type="number"
             step="0.01"
@@ -99,12 +99,12 @@ export default function BudgetPage() {
             value={amount}
             onChange={e => setAmount(e.target.value)}
             required
-            className="w-32 border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-32 rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <select
             value={category}
             onChange={e => setCategory(e.target.value)}
-            className="flex-1 border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             {CATEGORIES.map(c => (
               <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>
@@ -117,12 +117,12 @@ export default function BudgetPage() {
             placeholder="Note (optional)"
             value={note}
             onChange={e => setNote(e.target.value)}
-            className="flex-1 border border-gray-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <button
             type="submit"
             disabled={!amount}
-            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 transition disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
           >
             <Plus size={16} /> Add
           </button>
@@ -134,20 +134,20 @@ export default function BudgetPage() {
         {expenses.map(expense => (
           <div
             key={expense.id}
-            className="flex items-center gap-4 bg-white border border-gray-200 rounded-xl px-4 py-3"
+            className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3"
           >
             <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${CATEGORY_COLORS[expense.category]}`}>
               {expense.category}
             </span>
-            <span className="flex-1 text-sm text-gray-700">{expense.note || '—'}</span>
-            <span className="text-sm font-semibold text-gray-900">${Number(expense.amount).toFixed(2)}</span>
-            <span className="text-xs text-gray-400">{expense.expense_date}</span>
+            <span className="flex-1 text-sm text-slate-700">{expense.note || '—'}</span>
+            <span className="text-sm font-semibold text-slate-900">${Number(expense.amount).toFixed(2)}</span>
+            <span className="text-xs text-slate-400">{expense.expense_date}</span>
           </div>
         ))}
       </div>
 
       {expenses.length === 0 && (
-        <div className="text-center py-16 text-gray-400 text-sm">
+        <div className="py-16 text-center text-sm text-slate-400">
           No expenses this month. Log one above or tell the AI chatbot.
         </div>
       )}
